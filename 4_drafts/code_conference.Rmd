@@ -1,16 +1,18 @@
 <!-- =============================================== -->
-<!-- Program: 03_checkpoint.Rmd -->
+<!-- Program: code_conference.Rmd -->
 <!-- Author: Jameson Roth -->
-<!-- Date: 2026 11 16 -->
-<!-- Description: Collect visualizations and explain data pipeline so far for purposes of documentation -->
+<!-- Date: 2026 11 30 -->
+<!-- Description: Explain data pipeline for code conference assignment -->
 <!-- =============================================== -->
 
 ```{r}
 library(tidyverse)
 library(rprojroot)
+library(modelsummary)
+library(fixest)
 ```
 
-# 1: Data Pipeline
+# Data Pipeline
 
 There are three data sources that make up the final, joined dataset: ZHVI data,
 income data, and retail data. Each source is available at the zipcode-year
@@ -39,7 +41,7 @@ code, ZCTA, county code, Central/Outlying, and CBSA code.
 
 ```{r}
 setwd(find_root(is_git_root))
-geo <- read_csv("0_data/1_clean/county_zip.csv")
+geo <- read_csv("0_data/1_clean/zips.csv")
 summary(geo)
 ```
 
@@ -100,13 +102,53 @@ summary(retail)
 
 # Data Visualizations
 
-The following charts showing the retail distribution for low-, high-, and
-moderate-income ZIP codes in 2011 show a potential pattern of retail change.
+Figure 1 shows the retail distribution for low-, high-, and
+moderate-income ZIP codes in 2011. This reveals a potential pattern of retail change.
 Higher-income ZIP codes have fewer fast-food restaurants and dollar stores, and
 lower-income ZIP codes have fewer coffee shops.
 
-![](figures/retail_lo.png)
+![](figures/all_cbsa_retail.png)
 
-![](figures/retail_mod.png)
+Figure 2 shows the share of gentrifiable ZIP codes in 2011 in each CBSA.
+This is the population of interest for this study.
 
-![](figures/retail_hi.png)
+![](figures/share_gentrifiable.png)
+
+Figures 3-7 show a chloropleth map of gentrification in Boston from 2012 to 2022.
+
+![](figures/boston_map_12.png)
+![](figures/boston_map_15.png)
+![](figures/boston_map_22.png)
+
+# Regression
+
+An OLS regression with year and CBSA fixed effects was computed as follows for each retail category of interest.
+
+```{r}
+setwd(find_root(is_git_root))
+data <- read_csv("0_data/1_clean/population_by_cat.csv") |>
+	mutate(
+		year = as.character(year),
+		cbsa_code = as.character(cbsa_code)
+	) |>
+	filter(gentrifiable)
+
+arts_data <- data |> filter(category == "totartsentertainment")
+cf_data <- data |> filter(category == "coffeeshopscafes")
+ff_data <- data |> filter(category == "fastfood")
+d_data <- data |> filter(category == "dollarstores")
+
+m_a <- feols(count ~ gentrifying + year + cbsa_code, arts_data)
+summary(m_a)
+
+m_c <- feols(count ~ gentrifying + year + cbsa_code, cf_data)
+summary(m_c)
+
+m_ff <- feols(count ~ gentrifying + year + cbsa_code, ff_data)
+summary(m_ff)
+
+m_d <- feols(count ~ gentrifying + year + cbsa_code, d_data)
+summary(m_d)
+```
+
+
