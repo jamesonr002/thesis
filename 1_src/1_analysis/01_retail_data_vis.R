@@ -9,6 +9,8 @@ library(ggplot2)
 library(rprojroot)
 library(RColorBrewer)
 
+#TODO: show shares
+
 setwd(find_root(is_git_root))
 
 pop <- read_csv("0_data/1_clean/population_by_cat.csv")

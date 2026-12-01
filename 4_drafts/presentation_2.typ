@@ -8,7 +8,11 @@
   show-progress: true,
 )
 
-#focus-slide[How does residential gentrification change retail environments?]
+#focus-slide[Does residential gentrification lead to retail gentrification?]
+
+#slide[
+why we should care
+]
 
 #slide(title: "Where are we looking?")[
 - Six CBSAs, chosen for population size and media reports of high levels of gentrification: Boston, New York City, Los Angeles, Chicago, Washington D.C., and San Francisco
@@ -24,7 +28,7 @@
 - Home value is a proxy for future expectations of a neighborhood's value (e.g. if landlords think wealthy residents will move in, property values will increase)
 ]
 
-#slide(title: "What does retail distribution look like by income?")[
+#slide(title: "Defining retail gentrification")[
   #figure(image("figures/all_cbsa_retail.png", width: 70%))
 ]
 

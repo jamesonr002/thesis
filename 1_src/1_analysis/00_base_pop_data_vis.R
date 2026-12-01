@@ -11,6 +11,7 @@ library(rprojroot)
 library(RColorBrewer)
 
 setwd(find_root(is_git_root))
+# TODO: stacked bar with raw counts, use same colors as maps
 
 pop <- read_csv("0_data/1_clean/base_population.csv") 
 summary(pop)
