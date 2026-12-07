@@ -10,8 +10,8 @@
 
 #focus-slide[Does residential gentrification lead to retail gentrification?]
 
-#slide[
-why we should care
+#slide(title: "Why should we care?")[
+  - Residential gentrification brings changes to a neighborhood that can lead to incumbent residents feeling excluded or being displaced
 ]
 
 #slide(title: "Where are we looking?")[
@@ -19,10 +19,10 @@ why we should care
 - Data is at the ZIP code-year level, from 2011 to 2022
 ]
 
-#slide(title: "What are we looking for?")[
+#slide(title: "What counts as gentrification?")[
   #stress[Gentrifiable]:
   + Median income in the bottom 40th percentile of the CBSA
-  + Within a central county, as defined by the Census Department
+  + Within a central county, as defined by the Census Bureau
 
   #stress[Gentrifying]: 25 percentile-point difference opens between a gentrifiable ZIP code's median income and median home value
 - Home value is a proxy for future expectations of a neighborhood's value (e.g. if landlords think wealthy residents will move in, property values will increase)
@@ -39,7 +39,7 @@ why we should care
 ]
 
 #slide(title: "What actually happens?")[
-== Regression model
+== Model
 $ Y_alpha = beta_(i, j) X_(i, j) + gamma_i + lambda_j + beta_0 + epsilon_(i, j) $
 Where $Y$ is the count of establishments in some retail category $alpha$, $X$ is a dummy variable for gentrification
 in a zipcode belonging to CBSA $i$ in year $j$,

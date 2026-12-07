@@ -58,6 +58,7 @@ joined <- left_join(data, cbsa_county_xw, by = c("county" = "full_code")) |>
 	select(geoid, cbsa_code, central) |>
 	group_by(geoid, cbsa_code) |>
 	summarize(central = prod(central)) |>
-	ungroup()
+	ungroup() |>
+	filter(central)
 
 write_csv(joined, "0_data/1_clean/zips.csv")
